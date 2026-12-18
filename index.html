@@ -116,8 +116,12 @@ nav a:hover{color:var(--ink)}
 .tile{flex:0 0 auto;width:clamp(150px,17vw,230px);aspect-ratio:4/5;margin-right:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
 .tile.wide{width:auto;height:clamp(188px,21.25vw,287.5px);aspect-ratio:1600/608}
 .tile img{display:block;width:100%;height:100%;object-fit:cover}
-@keyframes slide-l{to{transform:translateX(-50%)}}
-@keyframes slide-r{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes slide-l{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes slide-r{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+.strip-track{backface-visibility:hidden}
+@media(max-width:640px){.strip-track,.strip-row.rev .strip-track{animation-duration:20s}
+.strip-row:not(.rev) .tile:is(:nth-child(2),:nth-child(4),:nth-child(6),:nth-child(8),:nth-child(13),:nth-child(15),:nth-child(17),:nth-child(19)){display:none}
+.strip-row.rev .tile:is(:nth-child(2),:nth-child(5),:nth-child(7),:nth-child(9),:nth-child(11),:nth-child(14),:nth-child(17),:nth-child(19),:nth-child(21),:nth-child(23)){display:none}}
 
 section{padding-block:72px 8px}
 .sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin-bottom:28px}
@@ -125,9 +129,15 @@ section{padding-block:72px 8px}
 .sec-head p{margin:0;max-width:26rem;color:var(--muted)}
 
 /* work */
-.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.work{display:grid;grid-template-columns:1fr;gap:18px;grid-auto-flow:dense}
+@media(min-width:640px){.work{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.work{grid-template-columns:repeat(3,1fr)}}
+.card.wide{grid-column:1/-1}
+.card.wide .art{aspect-ratio:1200/676}
+.more-line{margin:22px 0 0;color:var(--muted)}
+.more-line a{color:inherit;text-underline-offset:4px}
 .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;min-width:0;transition:transform .2s,border-color .2s}
-.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+@media(hover:hover){.card:hover{transform:translateY(-4px);border-color:var(--accent)}}
 .art{aspect-ratio:4/5;position:relative;background:var(--paper);overflow:hidden;border-bottom:1px solid var(--line)}
 .art::before,.art::after{content:"";position:absolute;border-radius:50%}
 .art.v1::before{width:70%;aspect-ratio:1;left:-8%;top:18%;background:var(--accent)}
@@ -141,13 +151,10 @@ section{padding-block:72px 8px}
 .art.v5::before{width:56%;aspect-ratio:1;right:-6%;bottom:-14%;background:var(--ink)}
 .art.v5::after{width:30%;aspect-ratio:1;left:12%;top:16%;background:var(--accent)}
 .art img,.art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
-.art.fit{background:#12082b}
-.art.fit::before,.art.fit::after{display:none}
-.art.fit img{object-fit:contain}
 .art video{background:#000}
 button.art{display:block;width:100%;border:0;border-bottom:1px solid var(--line);padding:0;font:inherit;color:inherit;cursor:pointer}
 .play{display:none;position:absolute;z-index:2;left:14px;bottom:14px;align-items:center;gap:8px;background:rgba(11,13,26,.8);color:#fff;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:99px}
-.vid.ready .play{display:inline-flex}
+.vid.ready .play,.card.img .play{display:inline-flex}
 .card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px}
 .card-body h3{font-weight:800;font-size:1.3rem;letter-spacing:-.02em}
 .card-body .mono{overflow-wrap:anywhere}
@@ -162,8 +169,12 @@ dialog::backdrop{background:rgba(8,6,20,.86)}
 .player-head{display:flex;align-items:center;gap:16px;padding:12px 16px}
 .player-head strong{font-family:var(--f-display);font-size:1.1rem;letter-spacing:-.01em;margin-right:auto}
 .player-head a{color:#fff;font-size:.9rem}
+.player-head{flex-wrap:wrap}
 .player-head button{font:inherit;font-size:1.1rem;line-height:1;width:38px;height:38px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;cursor:pointer}
 .player-head button:hover{background:#fff;color:#05040d}
+dialog img{display:block;width:100%;height:auto;max-height:calc(92vh - 64px);object-fit:contain;background:#000;margin:0 auto}
+dialog video[hidden],dialog img[hidden]{display:none}
+.player-head .cs-btn{background:var(--accent);color:var(--accent-ink);padding:9px 14px;border-radius:99px;font-weight:700;text-decoration:none;white-space:nowrap}
 dialog video{display:block;width:100%;max-height:calc(92vh - 64px);background:#000}
 
 /* services */
@@ -259,55 +270,51 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
     <section id="work">
       <div class="sec-head">
         <h2>Selected work</h2>
-        <p>Brand, motion and visual work across Web3, AI and Fintech. Click a video to watch it with sound. Every project links to its full case.</p>
+        <p>Brand, motion and visual work across Web3, AI and Fintech. Tap any project to view it full size, and tap a video to watch it with sound.</p>
       </div>
       <div class="work">
 
         <!-- VIDEO CARDS: put your files in the media folder with these exact names (or change data-src). -->
         <article class="card vid" data-title="GliderFi Branding" data-src="media/gliderfi.mp4" data-href="https://www.behance.net/gallery/256906699/GliderFi-Branding-Fintech-Investment-Platform">
-          <button type="button" class="art v1" aria-label="Watch GliderFi Branding video with sound"><video muted loop playsinline autoplay preload="metadata" poster="media/gliderfi-poster.webp" src="media/gliderfi.mp4"></video><span class="play">&#9654; Watch with sound</span></button>
-          <div class="card-body"><h3>GliderFi Branding</h3><span class="mono">Fintech investment platform</span><a class="case" href="https://www.behance.net/gallery/256906699/GliderFi-Branding-Fintech-Investment-Platform" target="_blank" rel="noopener">View case on Behance ↗</a></div>
+          <button type="button" class="art v1" aria-label="Watch GliderFi Branding video with sound"><video muted loop playsinline autoplay preload="metadata" poster="media/gliderfi-poster.webp" src="media/gliderfi-sm.mp4"></video><span class="play">&#9654; Watch with sound</span></button>
+          <div class="card-body"><h3>GliderFi Branding</h3><span class="mono">Fintech investment platform</span></div>
         </article>
 
         <article class="card vid" data-title="Handlpay" data-src="media/handlpay.mp4" data-href="https://www.behance.net/gallery/252533379/Brand-Assets-Handlpay">
-          <button type="button" class="art v5" aria-label="Watch Handlpay video with sound"><video muted loop playsinline autoplay preload="metadata" poster="media/handlpay-poster.webp" src="media/handlpay.mp4"></video><span class="play">&#9654; Watch with sound</span></button>
-          <div class="card-body"><h3>Handlpay</h3><span class="mono">A global payments platform · Brand assets</span><a class="case" href="https://www.behance.net/gallery/252533379/Brand-Assets-Handlpay" target="_blank" rel="noopener">View case on Behance ↗</a></div>
+          <button type="button" class="art v5" aria-label="Watch Handlpay video with sound"><video muted loop playsinline autoplay preload="metadata" poster="media/handlpay-poster.webp" src="media/handlpay-sm.mp4"></video><span class="play">&#9654; Watch with sound</span></button>
+          <div class="card-body"><h3>Handlpay</h3><span class="mono">A global payments platform · Brand assets</span></div>
         </article>
 
         <article class="card vid" data-title="BNB Chain" data-src="media/bnb-chain.mp4" data-href="https://www.behance.net/gallery/254957487/BNB-Chain-Marketing-Design-Behance">
-          <button type="button" class="art v2" aria-label="Watch BNB Chain video with sound"><video muted loop playsinline autoplay preload="metadata" poster="media/bnb-chain-poster.webp" src="media/bnb-chain.mp4"></video><span class="play">&#9654; Watch with sound</span></button>
-          <div class="card-body"><h3>BNB Chain</h3><span class="mono">Marketing design</span><a class="case" href="https://www.behance.net/gallery/254957487/BNB-Chain-Marketing-Design-Behance" target="_blank" rel="noopener">View case on Behance ↗</a></div>
+          <button type="button" class="art v2" aria-label="Watch BNB Chain video with sound"><video muted loop playsinline autoplay preload="metadata" poster="media/bnb-chain-poster.webp" src="media/bnb-chain-sm.mp4"></video><span class="play">&#9654; Watch with sound</span></button>
+          <div class="card-body"><h3>BNB Chain</h3><span class="mono">Marketing design</span></div>
         </article>
 
-        <a class="card" href="https://www.behance.net/gallery/245398165/X-(Twitter)-Linkedin-bannersheaders-designs" target="_blank" rel="noopener">
-          <div class="art v4"><img src="media/solana-president.webp" alt="Profile branding for the President of the Solana Foundation, personal brands and projects" loading="lazy" decoding="async" onerror="this.remove()"></div>
-          <div class="card-body"><h3>Profile branding</h3><span class="mono">President of Solana Foundation, personal brands and projects · Behance ↗</span></div>
-        </a>
+        <article class="card img" data-title="Profile branding" data-img="media/solana-president.webp" data-alt="Profile branding for the President of the Solana Foundation, personal brands and projects" data-href="https://www.behance.net/gallery/245398165/X-(Twitter)-Linkedin-bannersheaders-designs"><button type="button" class="art v4" aria-label="View Profile branding full size"><img src="media/solana-president.webp" alt="Profile branding for the President of the Solana Foundation, personal brands and projects" loading="lazy" decoding="async" onerror="this.remove()"><span class="play">&#10530; View</span></button><div class="card-body"><h3>Profile branding</h3><span class="mono">President of Solana Foundation, personal brands and projects</span></div></article>
 
         <article class="card vid" data-title="Art for Ansem with DukeThaGreat" data-src="media/ansem-dukethagreat.mp4" data-href="https://www.behance.net/gallery/253682873/Ansem-Arts-for-DukethaGreat">
-          <button type="button" class="art v1" aria-label="Watch Art for Ansem with DukeThaGreat video with sound"><video muted loop playsinline autoplay preload="metadata" poster="media/ansem-dukethagreat-poster.webp" src="media/ansem-dukethagreat.mp4"></video><span class="play">&#9654; Watch with sound</span></button>
-          <div class="card-body"><h3>Art for Ansem</h3><span class="mono">With DukeThaGreat</span><a class="case" href="https://www.behance.net/gallery/253682873/Ansem-Arts-for-DukethaGreat" target="_blank" rel="noopener">View case on Behance ↗</a></div>
+          <button type="button" class="art v1" aria-label="Watch Art for Ansem with DukeThaGreat video with sound"><video muted loop playsinline autoplay preload="metadata" poster="media/ansem-dukethagreat-poster.webp" src="media/ansem-dukethagreat-sm.mp4"></video><span class="play">&#9654; Watch with sound</span></button>
+          <div class="card-body"><h3>Art for Ansem</h3><span class="mono">With DukeThaGreat</span></div>
         </article>
 
-        <a class="card" href="https://www.behance.net/gallery/250352625/Brand-Designs-Solana-Ai" target="_blank" rel="noopener"><div class="art v3 fit"><img src="media/solana-ai.webp" alt="Solana AI brand assets" loading="lazy" decoding="async" onerror="this.remove()"></div><div class="card-body"><h3>Solana AI</h3><span class="mono">Brand designs · Behance ↗</span></div></a>
+        <article class="card img wide" data-title="Solana AI" data-img="media/solana-ai.webp" data-alt="Solana AI brand assets" data-href="https://www.behance.net/gallery/250352625/Brand-Designs-Solana-Ai"><button type="button" class="art v3" aria-label="View Solana AI full size"><img src="media/solana-ai.webp" alt="Solana AI brand assets" loading="lazy" decoding="async" onerror="this.remove()"><span class="play">&#10530; View</span></button><div class="card-body"><h3>Solana AI</h3><span class="mono">Brand designs</span></div></article>
 
-        <a class="card" href="https://www.behance.net/gallery/252535055/TradeonPear-Brand-Arts-Social-media-designs" target="_blank" rel="noopener"><div class="art v1"><img src="media/tradeonpear.webp" alt="TradeonPear brand art and social media designs" loading="lazy" decoding="async" onerror="this.remove()"></div><div class="card-body"><h3>TradeonPear</h3><span class="mono">Brand arts and social designs · Behance ↗</span></div></a>
+        <article class="card img" data-title="TradeonPear" data-img="media/tradeonpear.webp" data-alt="TradeonPear brand art and social media designs" data-href="https://www.behance.net/gallery/252535055/TradeonPear-Brand-Arts-Social-media-designs"><button type="button" class="art v1" aria-label="View TradeonPear full size"><img src="media/tradeonpear.webp" alt="TradeonPear brand art and social media designs" loading="lazy" decoding="async" onerror="this.remove()"><span class="play">&#10530; View</span></button><div class="card-body"><h3>TradeonPear</h3><span class="mono">Brand arts and social designs</span></div></article>
 
         <article class="card vid" data-title="Merch collection" data-src="media/merch.mp4" data-href="https://www.behance.net/gallery/251599869/Solana-Summit-Merch-Collection-Wazobia">
-          <button type="button" class="art v3" aria-label="Watch Merch collection video with sound"><video muted loop playsinline autoplay preload="metadata" poster="media/merch-poster.webp" src="media/merch.mp4"></video><span class="play">&#9654; Watch with sound</span></button>
-          <div class="card-body"><h3>Merch collection</h3><span class="mono">Packaging and creative direction</span><a class="case" href="https://www.behance.net/gallery/251599869/Solana-Summit-Merch-Collection-Wazobia" target="_blank" rel="noopener">View case on Behance ↗</a></div>
+          <button type="button" class="art v3" aria-label="Watch Merch collection video with sound"><video muted loop playsinline autoplay preload="metadata" poster="media/merch-poster.webp" src="media/merch-sm.mp4"></video><span class="play">&#9654; Watch with sound</span></button>
+          <div class="card-body"><h3>Merch collection</h3><span class="mono">Packaging and creative direction</span></div>
         </article>
 
         <article class="card vid" data-title="FIFA World Cup 2026" data-src="media/fifa-2026.mp4" data-href="https://www.behance.net/gallery/252971179/Creative-Designs-for-the-FIFA-world-cup-2026">
-          <button type="button" class="art v2" aria-label="Watch FIFA World Cup 2026 video with sound"><video muted loop playsinline autoplay preload="metadata" poster="media/fifa-2026-poster.webp" src="media/fifa-2026.mp4"></video><span class="play">&#9654; Watch with sound</span></button>
-          <div class="card-body"><h3>FIFA World Cup 2026</h3><span class="mono">Creative designs</span><a class="case" href="https://www.behance.net/gallery/252971179/Creative-Designs-for-the-FIFA-world-cup-2026" target="_blank" rel="noopener">View case on Behance ↗</a></div>
+          <button type="button" class="art v2" aria-label="Watch FIFA World Cup 2026 video with sound"><video muted loop playsinline autoplay preload="metadata" poster="media/fifa-2026-poster.webp" src="media/fifa-2026-sm.mp4"></video><span class="play">&#9654; Watch with sound</span></button>
+          <div class="card-body"><h3>FIFA World Cup 2026</h3><span class="mono">Creative designs</span></div>
         </article>
 
-        <!-- Links to your Behance profile until you have a specific posters project URL. -->
-        <a class="card" href="https://www.behance.net/flowcreates01" target="_blank" rel="noopener"><div class="art v4"><img src="media/posters.webp" alt="Creative brand posters" loading="lazy" decoding="async" onerror="this.remove()"></div><div class="card-body"><h3>Creative brand posters</h3><span class="mono">Poster designs · Behance ↗</span></div></a>
-
-        <a class="card more" href="https://www.behance.net/flowcreates01" target="_blank" rel="noopener"><span class="mono" style="color:inherit;opacity:.8">Everything else</span><h3>Full Behance portfolio ↗</h3></a>
+        
+        <article class="card img" data-title="Creative brand posters" data-img="media/posters.webp" data-alt="Creative brand posters" data-href="https://www.behance.net/flowcreates01"><button type="button" class="art v4" aria-label="View Creative brand posters full size"><img src="media/posters.webp" alt="Creative brand posters" loading="lazy" decoding="async" onerror="this.remove()"><span class="play">&#10530; View</span></button><div class="card-body"><h3>Creative brand posters</h3><span class="mono">Poster designs</span></div></article>
       </div>
+      <p class="more-line">Want the full case studies? <a href="https://www.behance.net/flowcreates01" target="_blank" rel="noopener">See my Behance ↗</a></p>
     </section>
 
     <section id="services">
@@ -372,17 +379,18 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
 <dialog id="player" aria-labelledby="pt">
   <div class="player-head">
     <strong id="pt"></strong>
-    <a id="pl" href="#" target="_blank" rel="noopener">View case ↗</a>
+    <a id="pl" class="cs-btn" href="#" target="_blank" rel="noopener">View case study ↗</a>
     <button type="button" id="pc" aria-label="Close video">✕</button>
   </div>
   <video id="pv" controls playsinline></video>
+  <img id="pi" alt="" hidden>
 </dialog>
 
 <script>
 (function(){
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cards=[].slice.call(document.querySelectorAll('.card.vid'));
-  var dlg=document.getElementById('player'),pv=document.getElementById('pv'),
+  var dlg=document.getElementById('player'),pv=document.getElementById('pv'),pi=document.getElementById('pi'),
       pt=document.getElementById('pt'),pl=document.getElementById('pl'),pc=document.getElementById('pc');
   var opener=null;
 
@@ -424,11 +432,20 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
     opener=btn;
     pt.textContent=c.getAttribute('data-title');
     pl.setAttribute('href',c.getAttribute('data-href'));
+    if(c.classList.contains('img')){
+      pv.hidden=true;pi.hidden=false;
+      pi.setAttribute('src',c.getAttribute('data-img'));pi.setAttribute('alt',c.getAttribute('data-alt')||'');
+      dlg.showModal();return;
+    }
+    pi.hidden=true;pv.hidden=false;
     pv.muted=false;pv.volume=1;
     pv.setAttribute('src',c.getAttribute('data-src'));
     dlg.showModal();
     var p=pv.play();if(p&&p.catch)p.catch(function(){});
   }
+  [].slice.call(document.querySelectorAll('.card.img')).forEach(function(c){
+    c.querySelector('button.art').addEventListener('click',function(){openPlayer(c,this)});
+  });
   pv.addEventListener('error',function(){
     if(!dlg.open||!pv.getAttribute('src'))return;
     var c=opener&&opener.closest('.card');
@@ -436,7 +453,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
     if(c){markBroken(c);openLink(c)}
   });
   dlg.addEventListener('close',function(){
-    pv.pause();pv.removeAttribute('src');pv.load();
+    pv.pause();pv.removeAttribute('src');pv.load();pi.removeAttribute('src');
     if(opener&&opener.focus)opener.focus();
   });
   pc.addEventListener('click',function(){dlg.close()});
